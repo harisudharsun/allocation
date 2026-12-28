@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Allocation 2026</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Account Allocation 2026</h1>
+      <p id="sync" role="status">Loading…</p>
+    </div>
+    <nav aria-label="Modules">
+      <button type="button" id="tab-existing" aria-current="page">Existing</button>
+      <button type="button" id="tab-add">Add New</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="notice" class="card" hidden></section>
+
+    <section id="workspace" hidden>
+      <div class="toolbar card">
+        <input id="search" type="search" placeholder="Search all columns…" aria-label="Search all columns">
+        <div id="filters"></div>
+        <button id="clear">Clear filters</button>
+        <span class="spacer"></span>
+        <button id="refresh">Refresh</button>
+      </div>
+      <div class="table-wrap card"><table id="grid"><thead></thead><tbody></tbody></table></div>
+      <div class="pager">
+        <span id="count"></span><span class="spacer"></span>
+        <button id="prev">Previous</button><span id="page"></span><button id="next">Next</button>
+      </div>
+    </section>
+
+    <section id="add-module" class="card" hidden>
+      <form id="add-form" novalidate>
+        <h2>Add New record</h2>
+        <p class="error" role="alert"></p>
+        <div class="fields"></div>
+        <menu><button type="button" data-close>Cancel</button><button type="submit" class="primary">Save</button></menu>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="editor">
+    <form novalidate>
+      <h2 id="editor-title"></h2>
+      <p class="error" role="alert"></p>
+      <div class="fields"></div>
+      <menu><button type="button" data-close>Cancel</button><button type="submit" class="primary">Save</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="ask" class="small">
+    <h2 id="ask-title"></h2>
+    <p id="ask-text"></p>
+    <menu><button id="ask-no"></button><button id="ask-yes" class="primary"></button></menu>
+  </dialog>
+
+  <dialog id="mail">
+    <form novalidate>
+      <h2 id="mail-title">Compose notification</h2>
+      <p class="error" id="mail-error" role="alert"></p>
+      <div id="compose">
+        <label>To <input name="to" placeholder="name@company.com; …" autocomplete="off"></label>
+        <label>CC <input name="cc" autocomplete="off"></label>
+        <label>BCC <input name="bcc" autocomplete="off"></label>
+        <label>Subject <input name="subject"></label>
+        <label>Message <textarea name="body" rows="14"></textarea></label>
+        <menu><button type="button" data-close>Discard</button><button type="submit" class="primary">Review</button></menu>
+      </div>
+      <div id="review" hidden>
+        <dl id="summary"></dl>
+        <pre id="preview"></pre>
+        <menu><button type="button" id="back">Back to edit</button><button type="button" id="send" class="primary">Confirm &amp; Send</button></menu>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

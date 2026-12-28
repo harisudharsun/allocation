@@ -1,0 +1,13 @@
+{
+  "name": "account-allocation-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/logic.test.js test/xlsx.test.js",
+    "test:ui": "node test/local-ui.test.js"
+  },
+  "dependencies": { "fflate": "^0.8.2", "nodemailer": "^11.4.1" },
+  "devDependencies": { "playwright-core": "^1.50.0" }
+}

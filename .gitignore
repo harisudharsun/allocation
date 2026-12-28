@@ -1,0 +1,11 @@
+node_modules/
+# business data: never commit
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.eml
+backups/
+~$*
+*.saving
+.env
